@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Samuel's Place — Projects Hub</title>
+  <meta name="description" content="Personal Space — Projects, tools, and experiments by SamuelsPlace." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 20px 48px;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-bottom: 18px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+      color: var(--subtle);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 44px 16px 36px;
+      }
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="hero-badge">SamuelsPlace</span>
+      <h1>Personal Space</h1>
+      <p class="hero-tagline">
+        A hub for my tools, browser extensions, and creative experiments.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-secondary" href="https://github.com/SamuelsPlace" target="_blank" rel="noopener noreferrer">
+          GitHub Profile
+        </a>
+      </div>
+    </header>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-title">Projects</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h2>Octopet</h2>
+              <span class="tag">Chrome Extension</span>
+            </div>
+            <p>
+              An autonomous octopus companion living in your browser, powered by a local ONNX neural network — with zero cloud LLMs, subscriptions, or external data transmission.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="https://samuelsplace.github.io/octopet/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
+            <a href="https://github.com/SamuelsPlace/octopet" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h2>GWriter</h2>
+              <span class="tag">Google Docs</span>
+            </div>
+            <p>
+              Turn your Google Docs into a clean writing tool: switch on Focus Mode and manage your manuscript structure on the fly.
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="https://samuelsplace.github.io/GWriter/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
+            <a href="https://github.com/SamuelsPlace/GWriter" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 SamuelsPlace &middot; <a href="https://github.com/SamuelsPlace" target="_blank" rel="noopener noreferrer">github.com/SamuelsPlace</a>
+  </footer>
+</body>
+</html>
