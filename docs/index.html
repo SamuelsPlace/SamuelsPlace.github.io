@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Samuel's Place — Projects Hub</title>
-  <meta name="description" content="Personal Space — Projects, tools, and experiments by SamuelsPlace." />
+  <title>Samuel’s Place, Home of TellHey Studio</title>
+  <meta name="description" content="A collective of enthusiasts fueled by enthusiasm, making cool things just because we can." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -46,33 +46,128 @@
       text-decoration: underline;
     }
 
+    /* Top Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    /* Mushroom & Star Animations */
+    .mushroom-sway {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: mushroomSway 4.2s ease-in-out infinite;
+    }
+
+    .star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+
+    .star-1 { animation-delay: 0s; }
+    .star-2 { animation-delay: 0.7s; }
+    .star-3 { animation-delay: 1.4s; }
+    .star-4 { animation-delay: 2.1s; }
+
+    @keyframes mushroomSway {
+      0%, 100% {
+        transform: rotate(-3deg);
+      }
+      50% {
+        transform: rotate(3deg);
+      }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.82);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mushroom-sway,
+      .star {
+        animation: none;
+      }
+    }
+
+    /* Main Content */
     .container {
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 64px 20px 48px;
+      padding: 52px 20px 56px;
       flex: 1;
     }
 
     .hero {
       text-align: center;
-      margin-bottom: 52px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-hover);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
+      margin-bottom: 48px;
     }
 
     .hero h1 {
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -81,53 +176,9 @@
 
     .hero-tagline {
       max-width: 560px;
-      margin: 0 auto 24px;
+      margin: 0 auto;
       font-size: 17px;
       color: var(--muted);
-    }
-
-    .hero-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-      text-decoration: none;
-    }
-
-    .btn:hover {
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: #f1f5f9;
     }
 
     .section-title {
@@ -142,19 +193,17 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      gap: 24px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
       transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -162,6 +211,30 @@
       box-shadow: var(--shadow-hover);
       transform: translateY(-2px);
       border-color: #cbd5e1;
+    }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 440 / 280;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      flex: 1;
     }
 
     .card-top {
@@ -196,11 +269,18 @@
     .card-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 14px;
       font-weight: 600;
+    }
+
+    .action-muted {
+      color: var(--subtle);
+      font-weight: 500;
+      cursor: default;
     }
 
     .footer {
@@ -214,61 +294,114 @@
 
     @media (max-width: 540px) {
       .container {
-        padding: 44px 16px 36px;
+        padding: 38px 16px 40px;
       }
       .hero h1 {
-        font-size: 30px;
+        font-size: 28px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="hero">
-      <span class="hero-badge">SamuelsPlace</span>
-      <h1>Personal Space</h1>
-      <p class="hero-tagline">
-        A hub for my tools, browser extensions, and creative experiments.
-      </p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/SamuelsPlace" target="_blank" rel="noopener noreferrer">
-          GitHub Profile
-        </a>
-      </div>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <!-- Twinkling Stars -->
+          <path class="star star-1" d="M22 14 L24.5 20.5 L31 23 L24.5 25.5 L22 32 L19.5 25.5 L13 23 L19.5 20.5 Z" fill="#e5be53" />
+          <path class="star star-2" d="M36 7 L37.8 11.2 L42 13 L37.8 14.8 L36 19 L34.2 14.8 L30 13 L34.2 11.2 Z" fill="#d4a738" />
+          <path class="star star-3" d="M82 22 L84.2 27.8 L90 30 L84.2 32.2 L82 38 L79.8 32.2 L74 30 L79.8 27.8 Z" fill="#e5be53" />
+          <path class="star star-4" d="M71 57 L72.8 61.2 L77 63 L72.8 64.8 L71 69 L69.2 64.8 L65 63 L69.2 61.2 Z" fill="#e5be53" />
 
-    <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="section-title">Projects</h2>
+          <!-- Ground Shadow -->
+          <ellipse cx="50" cy="87" rx="28" ry="5" fill="#e2e8f0" />
+
+          <!-- Swaying Mushroom + Leaves -->
+          <g class="mushroom-sway">
+            <!-- Left Leaf -->
+            <path d="M39 84 C27 83 19 74 18 62 C29 63 37 72 39 84 Z" fill="#6a8e56" />
+            <path d="M39 84 C32 76 26 69 18 62" stroke="#4d6b3c" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+            <!-- Right Leaf -->
+            <path d="M61 84 C73 83 81 74 82 62 C71 63 63 72 61 84 Z" fill="#6a8e56" />
+            <path d="M61 84 C68 76 74 69 82 62" stroke="#4d6b3c" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+            <!-- Mushroom Stem -->
+            <path d="M40 53 L60 53 C62 67 61 84 50 84 C39 84 38 67 40 53 Z" fill="#ebe3d5" />
+            <path d="M53 53 L60 53 C62 67 61 84 50 84 C55 82 56 67 53 53 Z" fill="#ddd2c0" />
+
+            <!-- Mushroom Cap -->
+            <path d="M21 53 C21 31 34 20 50 20 C66 20 79 31 79 53 C79 56 76 57 50 57 C24 57 21 56 21 53 Z" fill="#6c4427" />
+            <path d="M27 52 C27 35 37 26 50 26 C63 26 73 35 73 52" fill="none" stroke="#59371e" stroke-width="3" stroke-linecap="round" />
+            <path d="M32 32 C37 26 44 24 51 24 C59 24 66 27 70 33" fill="none" stroke="#8b5c3a" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Cap Spots -->
+            <ellipse cx="38" cy="39" rx="4.2" ry="3.2" fill="#f7f2ea" />
+            <ellipse cx="51" cy="34" rx="5.2" ry="4" fill="#f7f2ea" />
+            <ellipse cx="62" cy="41" rx="3.8" ry="2.8" fill="#f7f2ea" />
+            <ellipse cx="47" cy="46" rx="3.2" ry="2.4" fill="#f7f2ea" />
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">TellHey Studio</span>
+          <span class="brand-subtitle">Samuel’s Place</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Samuel’s Place, Home of TellHey Studio</h1>
+      <p class="hero-tagline">
+        A collective of enthusiasts fueled by enthusiasm, making cool things just because we can.
+      </p>
+    </section>
+
+    <section aria-labelledby="creations-heading">
+      <h2 id="creations-heading" class="section-title">Our Creations</h2>
       <div class="projects-grid">
         <article class="card">
-          <div>
-            <div class="card-top">
-              <h2>Octopet</h2>
-              <span class="tag">Chrome Extension</span>
-            </div>
-            <p>
-              An autonomous octopus companion living in your browser, powered by a local ONNX neural network — with zero cloud LLMs, subscriptions, or external data transmission.
-            </p>
+          <div class="card-media">
+            <img src="./media/OctopetPromo.png" alt="Octopet promo banner" loading="lazy" />
           </div>
-          <div class="card-actions">
-            <a href="https://samuelsplace.github.io/octopet/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
-            <a href="https://github.com/SamuelsPlace/octopet" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <h2>Octopet</h2>
+                <span class="tag">Chrome Extension</span>
+              </div>
+              <p>
+                An autonomous octopus companion living in your browser, powered by a local ONNX neural network — with zero cloud LLMs, subscriptions, or external data transmission.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a href="https://samuelsplace.github.io/octopet/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
+              <a href="https://github.com/SamuelsPlace/octopet" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="action-muted" aria-disabled="true">Chrome Web Store (Coming Soon)</span>
+            </div>
           </div>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-top">
-              <h2>GWriter</h2>
-              <span class="tag">Google Docs</span>
-            </div>
-            <p>
-              Turn your Google Docs into a clean writing tool: switch on Focus Mode and manage your manuscript structure on the fly.
-            </p>
+          <div class="card-media">
+            <img src="./media/PROMOGWRITER.png" alt="GWriter promo banner" loading="lazy" />
           </div>
-          <div class="card-actions">
-            <a href="https://samuelsplace.github.io/GWriter/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
-            <a href="https://github.com/SamuelsPlace/GWriter" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="card-body">
+            <div>
+              <div class="card-top">
+                <h2>GWriter</h2>
+                <span class="tag">Google Docs</span>
+              </div>
+              <p>
+                Turn your Google Docs into a clean writing tool: switch on Focus Mode and manage your manuscript structure on the fly.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a href="https://samuelsplace.github.io/GWriter/" target="_blank" rel="noopener noreferrer">Project Page &rarr;</a>
+              <a href="https://github.com/SamuelsPlace/GWriter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://chromewebstore.google.com/detail/gwriter-focus-mode-for-go/jldnpfolggmffbjdfjpiejjdfadbdjlo" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+            </div>
           </div>
         </article>
       </div>
@@ -276,7 +409,7 @@
   </main>
 
   <footer class="footer">
-    &copy; 2026 SamuelsPlace &middot; <a href="https://github.com/SamuelsPlace" target="_blank" rel="noopener noreferrer">github.com/SamuelsPlace</a>
+    &copy; 2026 SamuelsPlace &middot; <a href="https://github.com/SamuelsPlace" target="_blank" rel="noopener noreferrer">github.com/SamuelsPlace</a> &middot; <a href="mailto:samuelsplace@gmail.com">samuelsplace@gmail.com</a>
   </footer>
 </body>
 </html>
